@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate JSON and JS syntax
+        run: |
+          node -e "
+            const fs = require('fs');
+            ['manifest.json', 'vercel.json', 'ma-a-site/vercel.json'].forEach(f => JSON.parse(fs.readFileSync(f, 'utf8')));
+            const css = fs.readFileSync('styles.css', 'utf8');
+            if ((css.match(/\{/g)||[]).length !== (css.match(/\}/g)||[]).length) throw new Error('Unbalanced styles.css');
+          "
+          node --check languages.js
+          node --check products.js
+          node --check script.js
+          node --check site-config.js
+          node --check sw.js

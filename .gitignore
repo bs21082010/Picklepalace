@@ -3,13 +3,16 @@ Thumbs.db
 .DS_Store
 *.log
 
+# Env & secrets
+.env
+.env.*
+
 # Android build outputs (if the APK project is built locally)
 android/.gradle/
 android/app/build/
 android/build/
 *.keystore
-
-.vercel
 android/svj-pickles.jks
 android/keystore.properties
-android/app/build/
+
+.vercel
